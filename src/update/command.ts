@@ -3,6 +3,7 @@ import { readUpdateState } from "./state.ts";
 import { performUpdate } from "./updater.ts";
 import { compareSemver } from "./semver.ts";
 import { logger } from "../helpers/logger.ts";
+import { hasInstalledSkills } from "../cli/skills.ts";
 
 /**
  * Manual `wpklx update` command.
@@ -24,5 +25,10 @@ export async function runUpdate(currentVersion: string): Promise<void> {
     return;
   }
 
-  await performUpdate(state);
+  const updated = await performUpdate(state);
+
+  // Installed skills are copies from the old binary; the new one may document more
+  if (updated && hasInstalledSkills()) {
+    logger.info(`Run 'wpklx skills install' to update your agent skills to v${state.latest_version}.`);
+  }
 }

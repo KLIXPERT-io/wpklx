@@ -35,6 +35,8 @@ Application Passwords for authentication (WP Admin → Users → Profile).
 - \`wpklx ability help\` — Show the full Abilities API reference
 - \`wpklx serialize\` — Convert raw HTML to WordPress block-editor HTML
 - \`wpklx markdown\` — Convert Markdown to WordPress block-editor HTML
+- \`wpklx skills install\` — Install the wpklx agent skill for Claude Code, Codex, Cursor and others
+- \`wpklx skills help\` — Show skill install options (agents, project scope, custom folder)
 - \`wpklx <resource> help\` — Show all actions and parameters for a specific resource
 - \`wpklx help\` — Show this help
 
@@ -362,6 +364,57 @@ Inspect before running: \`wpklx ability get my-plugin/x && wpklx ability run my-
 Run every ability in a category:
 \`wpklx ability list --category data-retrieval --quiet | xargs -I{} wpklx ability run {}\`
 Use a different profile: \`wpklx @staging ability list\`
+`;
+
+  console.log(renderMarkdown(help));
+}
+
+/**
+ * Prints help for `wpklx skills`.
+ */
+export function showSkillsHelp(): void {
+  const help = `# skills
+
+Install the agent skills bundled with wpklx, so coding agents (Claude Code,
+Codex, Cursor, Gemini CLI, OpenCode, ...) know how to drive this CLI.
+
+The skill files ship inside the wpklx binary: installing needs no network access
+and always matches the wpklx version you run. Re-run \`wpklx skills install\`
+after \`wpklx update\` to refresh them.
+
+## Actions
+
+- \`wpklx skills list\` — Show bundled skills and where they are installed (default)
+- \`wpklx skills install [<name>...]\` — Install or update skills (all bundled skills when no name is given)
+- \`wpklx skills uninstall [<name>...]\` — Remove installed skills
+
+## Options
+
+- \`--agent <id>[,<id>]\` — Target specific agents: claude, codex, cursor, gemini, opencode, agents, all
+- \`--project\` — Use the agent folders in the current directory (e.g. \`./.claude/skills\`) instead of your home directory
+- \`--dir <path>\` — Use a custom skills folder
+- \`--quiet\` — Print only errors
+
+Without \`--agent\`, \`install\` targets every agent whose config folder exists in
+your home directory (\`~/.claude\`, \`~/.codex\`, \`~/.cursor\`, \`~/.gemini\`,
+\`~/.config/opencode\`), and falls back to the shared \`~/.agents/skills\` folder
+when none is found. \`list\` and \`uninstall\` look in every known folder.
+
+## Where skills go
+
+Paths are relative to your home directory, or to the current directory with \`--project\`.
+
+- \`claude\` (Claude Code) — \`.claude/skills\`
+- \`codex\`, \`gemini\`, \`opencode\`, \`agents\` (any agent reading the shared folder) — \`.agents/skills\`
+- \`cursor\` (Cursor) — \`.cursor/skills\`
+
+## Examples
+
+- \`wpklx skills install\` — Install for every agent found on this machine
+- \`wpklx skills install --agent claude\` — Install for Claude Code only
+- \`wpklx skills install --agent claude,codex --project\` — Add the skill to this repository for the whole team
+- \`wpklx skills install --dir ~/my-agent/skills\` — Install into a custom folder
+- \`wpklx skills uninstall\` — Remove the skills from every known folder
 `;
 
   console.log(renderMarkdown(help));

@@ -12,6 +12,7 @@ wpklx is a dynamic CLI for the WordPress REST API. It discovers routes at runtim
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/wpklx/main/install.sh | bash
+wpklx skills install                     # Install/refresh this skill for detected coding agents
 ```
 
 ## Quick start
@@ -60,6 +61,7 @@ wpklx serialize                 # Convert HTML to WordPress block HTML (standalo
 wpklx markdown                  # Convert Markdown to WordPress block HTML (standalone)
 wpklx ability list              # List Abilities API capabilities (WordPress 6.9+)
 wpklx ability help              # Abilities API reference
+wpklx skills install            # Install/update this skill for coding agents (see wpklx skills help)
 ```
 
 ### Profile management

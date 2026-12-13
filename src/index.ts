@@ -14,6 +14,7 @@ import { isAbilitiesResource, runAbilities } from "./cli/abilities.ts";
 import { runLogin } from "./cli/login.ts";
 import { runSerialize } from "./cli/serialize.ts";
 import { runMarkdown } from "./cli/markdown.ts";
+import { runSkills } from "./cli/skills.ts";
 import { safeExit } from "./helpers/exit.ts";
 import { handleUpdateOnStartup, scheduleBackgroundCheck } from "./update/lifecycle.ts";
 import { runUpdate } from "./update/command.ts";
@@ -71,6 +72,13 @@ async function main(): Promise<void> {
   // Handle markdown early (no config needed — local utility command)
   if (rawArgs[0] === "markdown") {
     await runMarkdown(rawArgs.slice(1));
+    await safeExit(0);
+  }
+
+  // Handle skills early (no config needed — installs the bundled agent skills)
+  if (rawArgs[0] === "skills" || rawArgs[0] === "skill") {
+    setNoColor(rawArgs.includes("--no-color"));
+    await runSkills(rawArgs.slice(1));
     await safeExit(0);
   }
 
