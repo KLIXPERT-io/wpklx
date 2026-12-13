@@ -18,6 +18,7 @@ Whether you manage a single blog or dozens of client sites, KLX gives you a fast
 - **Flexible output** — table, JSON, or YAML output with field filtering (`--fields=id,title,status`) and quiet mode (`--quiet`)
 - **Fault-tolerant** — retries with exponential backoff, clear auth error messages, fuzzy command suggestions for typos
 - **Interactive login** — `wpklx login` walks you through connecting to a site in seconds
+- **Agent skill included** — `wpklx skills install` teaches Claude Code, Codex, Cursor, Gemini CLI and OpenCode how to use the CLI
 - **Cross-platform** — pre-built binaries for Linux x64, macOS Intel, macOS Apple Silicon, and Windows x64
 - **No server access needed** — works entirely over the REST API using WordPress application passwords
 - **Scriptable** — clean exit codes, `--quiet` mode, and piping support make it ideal for shell scripts and CI/CD pipelines
@@ -121,6 +122,24 @@ curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/wpklx/main/install.sh |
 This downloads the latest binary for your platform to `~/.local/bin/wpklx`.
 
 Pre-built binaries are available for Linux x64, macOS Intel, macOS Apple Silicon, and Windows x64 on the [releases page](https://github.com/KLIXPERT-io/wpklx/releases/tag/latest).
+
+### Agent skill
+
+wpklx ships an [Agent Skill](skills/wordpress-remote-cli/SKILL.md) that teaches coding agents how to use the CLI. Install it with one command:
+
+```bash
+wpklx skills install
+```
+
+This installs the skill for every coding agent found on your machine. To pick agents yourself, use `--agent claude,codex,cursor,gemini,opencode`. Add `--project` to put it in the current repository for your whole team instead, or use `--dir <path>` for any other folder. The skill is embedded in the binary, so it always matches your wpklx version. Re-run the command after `wpklx update` to refresh it.
+
+| Agent | `--agent` | Folder (home or project) |
+| ----- | --------- | ------------------------ |
+| Claude Code | `claude` | `.claude/skills/` |
+| Codex, Gemini CLI, OpenCode, other agents | `codex`, `gemini`, `opencode`, `agents` | `.agents/skills/` |
+| Cursor | `cursor` | `.cursor/skills/` |
+
+`wpklx skills list` shows where the skill is installed and whether each copy is up to date. `wpklx skills uninstall` removes it.
 
 ### From source
 
@@ -268,6 +287,7 @@ wpklx [@profile] <resource> <action> [--option value] [flags]
 | `wpklx config ls`    | List all profiles                        |
 | `wpklx ability list` | List abilities exposed by the site (WP 6.9+) |
 | `wpklx ability run <ns>/<name>` | Execute an ability            |
+| `wpklx skills install` | Install the agent skill for Claude Code, Codex, Cursor, ... |
 | `wpklx help`         | Show global help                         |
 | `wpklx <resource> help` | Show help for a specific resource     |
 | `wpklx version`      | Print version                            |
@@ -462,6 +482,7 @@ wpklx/
 │   │   ├── formatters.ts        # Table column selection, field filtering
 │   │   ├── help.ts              # Help text generation
 │   │   ├── login.ts             # Interactive site setup wizard
+│   │   ├── skills.ts            # `wpklx skills` — install bundled agent skills
 │   │   └── output.ts            # Output rendering (table, json, yaml, markdown)
 │   ├── api/
 │   │   ├── abilities.ts         # Abilities API client (wp-abilities/v1)
@@ -469,6 +490,8 @@ wpklx/
 │   │   ├── discovery.ts         # Route discovery from /wp-json
 │   │   ├── schema.ts            # Schema parsing and route-to-command mapping
 │   │   └── cache.ts             # Schema caching
+│   ├── skills/
+│   │   └── bundled.ts           # Agent skills embedded in the binary
 │   ├── config/
 │   │   ├── env.ts               # .env file loading and validation
 │   │   ├── profiles.ts          # YAML profile loading and @name resolution

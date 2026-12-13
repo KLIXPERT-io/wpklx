@@ -27,6 +27,7 @@ The CLI follows `wpklx [@profile] <resource> <action> [options]` syntax. Resourc
 - **`src/api/discovery.ts`** — Fetches and caches `/wp-json` schema, maps REST routes to CLI commands
 - **`src/api/schema.ts`** — Transforms WordPress route definitions into command metadata (accepted params, HTTP methods)
 - **`src/api/abilities.ts`** / **`src/cli/abilities.ts`** — Abilities API (`wp-abilities/v1`, WordPress 6.9+)
+- **`src/cli/skills.ts`** / **`src/skills/bundled.ts`** — `wpklx skills install|list|uninstall`; copies the skills under `skills/` (embedded via text imports) into agent skill folders
 - **`src/api/client.ts`** — HTTP client with Basic Auth (application passwords), retry logic, timeout handling
 - **`src/config/profiles.ts`** — Loads YAML profiles from `wpklx.config.yaml`, resolves `@name` references
 - **`src/config/env.ts`** — Loads `.env` files
@@ -51,6 +52,15 @@ layout off the site's route index (core's `/abilities/{name}` vs. the pre-core
 paths. On GET/DELETE, `input` must be bracket-encoded (`input[key]=value`) —
 core validates it against the ability's schema before coercion, so a
 JSON-encoded string is rejected.
+
+### Agent skills
+
+`skills/<name>/` is embedded into the binary through `src/skills/bundled.ts`
+(`with { type: "text" }`), so a new skill or file must be registered there.
+`wpklx skills install` writes to `.claude/skills` (Claude Code), `.agents/skills`
+(Codex, Gemini CLI, OpenCode) and `.cursor/skills` (Cursor), in the home
+directory or with `--project` in the current one. Without `--agent` it targets
+agents whose home config folder exists.
 
 ### Config resolution order
 

@@ -73,6 +73,10 @@ main() {
       esac
       ;;
   esac
+
+  echo ""
+  echo "Using a coding agent (Claude Code, Codex, Cursor, ...)? Teach it wpklx:"
+  echo "  wpklx skills install"
 }
 
 main
